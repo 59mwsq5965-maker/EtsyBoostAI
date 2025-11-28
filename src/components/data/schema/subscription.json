@@ -1,0 +1,208 @@
+{
+  "id": "102019ac420d3dd719c8b22a4831b8ea3a7",
+  "version": "102019ac420d3dd707cbbe9507b4c4a821c",
+  "schema": {
+    "name": "subscription",
+    "description": "Manages user subscription plans and status.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for each data of this entity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal identifier for system use."
+        }
+      },
+      {
+        "name": "user_id",
+        "description": "Foreign key referencing the user.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal identifier linking to the user table."
+        }
+      },
+      {
+        "name": "tier",
+        "description": "The subscription tier.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal business data."
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Free"
+          },
+          {
+            "number": 2,
+            "value": "Monthly"
+          },
+          {
+            "number": 3,
+            "value": "Yearly"
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "description": "The current status of the subscription.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal business data."
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Active"
+          },
+          {
+            "number": 2,
+            "value": "Expired"
+          },
+          {
+            "number": 3,
+            "value": "Cancelled"
+          }
+        ]
+      },
+      {
+        "name": "start_date",
+        "description": "The start date of the current subscription period as a timestamp unix string.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal business data."
+        },
+        "nullable": true,
+        "format": "timestamp"
+      },
+      {
+        "name": "end_date",
+        "description": "The end date of the current subscription period as a timestamp unix string.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal business data."
+        },
+        "nullable": true,
+        "format": "timestamp"
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal system metadata."
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal system metadata."
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal system metadata."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal system metadata."
+        },
+        "format": "timestamp"
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "user_id"
+        ],
+        "unique": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "status"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "end_date"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "user_id"
+        ],
+        "referenced_entity": {
+          "name": "user"
+        },
+        "referenced_fields": [
+          "id"
+        ],
+        "cascade": true
+      }
+    ]
+  },
+  "task": {
+    "id": "6927f710fb780d86071f4af6",
+    "root": "6927149f7403cbcf03d78f13",
+    "project": "6927149f7403cbcf03d78f12",
+    "user": "7821d3f0-7091-70fc-1f16-54283af19c6c"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}
